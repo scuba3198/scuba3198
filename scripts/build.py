@@ -8,7 +8,7 @@ unless something on the profile actually changed.
 import datetime, json, os, random, sys, urllib.request
 
 LOGIN = 'scuba3198'
-SITE = f'https://{LOGIN}.github.io/{LOGIN}/'
+SITE = 'https://mumukshudc.com/#divelog'  # the dive log, shown inside the portfolio
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 QUERY = '''query($login: String!) { user(login: $login) {
