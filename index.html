@@ -421,6 +421,8 @@ h1 .num { color: transparent; -webkit-text-stroke: 2px var(--fg); }
 (() => {
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GH = 'https://github.com/scuba3198/';
+// public repos left off the dive log (keep in step with HIDDEN in scripts/build.py)
+const HIDDEN = ['jailbreaks'];
 const LANG = {
   TypeScript: { c: 'var(--ts)', hex: '#55a8ff', note: 'Web apps, extensions, the portfolio' },
   JavaScript: { c: 'var(--js)', hex: '#f4dc55', note: 'Extensions and quick tools' },
@@ -502,7 +504,7 @@ function render(D) {
   const src = D.live ? 'Live from the GitHub API' : 'Snapshot';
   say('p-bed', `That's everything public as of ${fmt(D.generated)}. Come back up and follow along for the next dive.`);
   say('p-src', `${src}, ${fmt(D.generated)}. Stars earned sums the stars across every public repo.`);
-  const all = D.repos.filter(r => r.n.toLowerCase() !== LOGIN).sort((a, b) => b.d.localeCompare(a.d) || a.n.localeCompare(b.n));
+  const all = D.repos.filter(r => r.n.toLowerCase() !== LOGIN && !HIDDEN.includes(r.n.toLowerCase())).sort((a, b) => b.d.localeCompare(a.d) || a.n.localeCompare(b.n));
   const pinned = D.pinned || [];
   const key = JSON.stringify([pinned, all.map(r => [r.n, r.l, r.s, r.fk, r.d.slice(0, 10), r.t, r.fork, r.f])]);
   if (key === lastKey) return;

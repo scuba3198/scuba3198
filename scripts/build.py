@@ -9,6 +9,7 @@ import datetime, json, os, random, sys, urllib.request
 
 LOGIN = 'scuba3198'
 SITE = 'https://mumukshudc.com/#divelog'  # the dive log, shown inside the portfolio
+HIDDEN = {'jailbreaks'}  # public repos left off the dive log (keep in step with index.html)
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 QUERY = '''query($login: String!) { user(login: $login) {
@@ -66,7 +67,8 @@ except (OSError, ValueError):
     old = {}
 
 repos, pinned = fetch(old)
-repos = [r for r in repos if r['n'].lower() != LOGIN]  # the profile repo itself is not a project
+repos = [r for r in repos if r['n'].lower() not in HIDDEN | {LOGIN}]  # the profile repo itself is not a project
+pinned = [n for n in pinned if n.lower() not in HIDDEN]
 repos.sort(key=lambda r: (r['d'], r['n']), reverse=True)
 data = {'login': LOGIN, 'pinned': pinned, 'repos': repos}
 unchanged = all(old.get(k) == v for k, v in data.items())
