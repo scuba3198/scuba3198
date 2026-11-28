@@ -408,7 +408,7 @@ h1 .num { color: transparent; -webkit-text-stroke: 2px var(--fg); }
         <h3>Get in touch</h3>
         <p>Have a project, a bug report or just want to say hi? Send a signal up.</p>
         <ul>
-          <li><a href="mailto:Ozone9730@proton.me"><small>Email</small><b>Ozone9730@proton.me</b></a></li>
+          <li><a href="mailto:hello@mumukshudc.com"><small>Email</small><b>hello@mumukshudc.com</b></a></li>
           <li><a href="tel:+9779862329617"><small>Phone</small><b>+977 986-2329617</b></a></li>
         </ul>
       </div>
@@ -669,6 +669,12 @@ function tapes(v) {
 }
 const retape = () => { tapeRows.forEach(r => r._h = 0); tapes(0); };
 addEventListener('resize', retape); if (document.fonts) document.fonts.ready.then(retape); retape();
+
+/* embedded in the portfolio: sites like GitHub refuse to load in a frame, so outside links get a new tab */
+if (window.self !== window.top) addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (a && a.origin !== location.origin && a.protocol !== 'tel:') { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+});
 
 /* emergency ascent */
 $('surface').addEventListener('click', e => {
