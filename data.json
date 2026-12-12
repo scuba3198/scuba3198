@@ -5,6 +5,16 @@
  ],
  "repos": [
   {
+   "n": "nepaleansambidhan",
+   "l": "Lean",
+   "s": 1,
+   "fk": 0,
+   "d": "2026-12-12T10:25:39Z",
+   "t": "The Constitution of Nepal as Lean 4 code: amendments replayed as exact edits (built from Kuberwastaken/leanvidhan, Apache 2.0)",
+   "fork": false,
+   "f": ""
+  },
+  {
    "n": "ielts-lessons",
    "l": "JavaScript",
    "s": 0,
@@ -225,5 +235,5 @@
    "f": "responsively-org/responsively-app"
   }
  ],
- "generated": "2026-12-07T04:35:11Z"
+ "generated": "2026-12-12T20:06:16Z"
 }
