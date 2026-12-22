@@ -1,5 +1,5 @@
 <a href="https://mumukshudc.com/#divelog"><img src="assets/surface.svg" width="100%" alt="scuba3198: Mumukshu D.C, Nepal. I build small, sharp tools: browser extensions, Windows utilities and trading helpers for NEPSE."></a>
-<img src="assets/languages.svg" width="100%" alt="Repositories by primary language: TypeScript 8, JavaScript 4, C# 2, PowerShell 2, ReScript 2, Rust 2, Other 3.">
+<img src="assets/languages.svg" width="100%" alt="Repositories by primary language: TypeScript 8, JavaScript 4, C# 2, HTML 2, PowerShell 2, ReScript 2, Other 4.">
 
 ### Things I built from nothing
 
